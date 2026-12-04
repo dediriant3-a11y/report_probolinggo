@@ -1,0 +1,29 @@
+name: Kirim Laporan Probolinggo
+
+on:
+  schedule:
+    # Berjalan setiap 30 menit (menit ke-0 dan ke-30 setiap jam)
+    - cron: "*/30 * * * *"
+  workflow_dispatch: # Memungkinkan uji coba manual dari tab Actions
+
+jobs:
+  kirim-laporan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Jalankan kirim_laporan.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DASHBOARD_CSV_URL: ${{ secrets.DASHBOARD_CSV_URL }}
+        run: python kirim_laporan.py
